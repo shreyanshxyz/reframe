@@ -89,6 +89,15 @@ reframe/
 
 Requirements: Node.js 20.9+, npm, Python 3.12+, and `uv`. A Groq API key is needed for live tailoring, not for parsing or exports.
 
+Quick start:
+
+1. Install dependencies: `cd frontend && npm install`, then `cd ../backend && uv sync --dev`.
+2. Create the environment files: `cp backend/.env.example backend/.env` and `cp frontend/.env.example frontend/.env.local`.
+3. Put your Groq key in `backend/.env` as `GROQ_API_KEY`.
+4. Start the backend: `cd backend && uv run uvicorn app.main:app --reload --port 8000 --env-file .env`.
+5. Start the frontend in another terminal: `cd frontend && npm run dev`.
+6. Open <http://localhost:3000>.
+
 For PDF export and its integration tests, install XeLaTeX, the `fullpage`, `titlesec`, and `enumitem` LaTeX packages, and the system Lato font. On Debian/Ubuntu, install `texlive-xetex` and `fonts-lato`. The backend Dockerfile installs these dependencies automatically.
 
 To run the backend with Docker instead of installing LaTeX locally, run from the repository root after configuring `backend/.env`:
@@ -162,6 +171,20 @@ cd frontend && npm test && npm run lint && npm run build
 ```
 
 The backend suite covers parsing, tailoring validation/error paths, and both export formats. The frontend suite covers the empty workspace, theme switching, upload/tailoring, parser errors, and exports.
+
+## AI tools used
+
+- **SubQ Savant** (Subquadratic) running in **OpenCode** as the coding agent.
+- **Superpowers** skill set for workflow discipline: brainstorming, systematic debugging, test-driven development, and verification before completion.
+- **Impeccable** design skill for the frontend direction, critique, and quality checks.
+- **Groq** (`openai/gpt-oss-120b`) is the runtime LLM the product calls; it is not a development tool.
+
+## Notes
+
+- All screenshots and examples use a synthetic resume; no personal data is committed.
+- Secrets live only in `backend/.env`, which is gitignored. `.env.example` files contain placeholders only.
+- The PDF is condensed to one page by removing lower-priority bullets and entries, never by shrinking the type. The DOCX keeps the full draft.
+- The Docker image is the simplest way to run PDF export locally because it bundles XeLaTeX and Lato.
 
 ## Deployment
 
