@@ -1,0 +1,44 @@
+% Adapted from Audric Serador's SWE Resume Template (CC BY 4.0),
+% inspired by https://github.com/sb2nov/resume.
+% https://www.overleaf.com/latex/templates/swe-resume-template/bznbzdprjfyy
+\documentclass[letterpaper,11pt]{article}
+\usepackage[empty]{fullpage}
+\usepackage{fontspec}
+\setmainfont[Ligatures=NoCommon]{Lato}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1in}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\titleformat{\section}{\scshape\raggedright\large}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+\setlist[itemize]{leftmargin=0.32in, itemsep=1pt, topsep=2pt, parsep=0pt}
+
+\newcommand{\resumeEntry}[2]{%
+  \hspace*{0.15in}%
+  \begin{tabularx}{\dimexpr\linewidth-0.22in\relax}{@{}>{\raggedright\arraybackslash}X@{\hspace{1em}}r@{}}%
+    #1 & #2%
+  \end{tabularx}\par}
+\newcommand{\resumeSkill}[2]{%
+  \hspace*{0.15in}\parbox[t]{\dimexpr\linewidth-0.22in\relax}{%
+    \small\raggedright\textbf{#1} #2%
+  }\par}
+
+\begin{document}
+\special{papersize=8.5in,11in}
+\begin{center}
+  {\Huge\bfseries @@NAME@@\par}
+  @@CONTACT@@
+\end{center}
+@@CONTENT@@
+\end{document}
